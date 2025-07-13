@@ -2,7 +2,7 @@ Lexical elements:
 
 TEXT = Any text separated by newlines
 AN = Alpha numeric
-NAME = alphanumeric characters, "-", "_"
+NAME = alphanumeric characters, "-", "_",
 WS = Any contiguous whitespace
 PLUS = "+"
 COLON = ":"
@@ -27,9 +27,9 @@ We will use pipe (|) to separate components. Parenthesis are groups. ? means opt
 
 TEXT_CONTAINER: Any text, separated by newlines
 
-STYLE_CONTAINER:
-Format = OS|NAME|WS|STYLE_LIST|CS
-Example = "{customStyle bold+italic+fontSize:3}"
+STYLE_ALIAS:
+Format = OS|WS?|NAME|WS|STYLE_LIST|CS
+Example = "{ !customStyle = bold+italic+fontSize:3}"
 
 RAW_CONTAINER:
 Format = RAW|ANY|RAW
@@ -43,18 +43,19 @@ TAG_CONTAINER:
 Format = OT|NAME|CT
 Example = "<this_is_a-tag>"
 
+Styles must be declared at the top of the document. Otherwise they will be parsed as text
 
 Document Example:
 
 
-{redBox
+{ !redBox = 
   colorFg: red +
   colorBorder: red +
   pad: 3
 }
 
 
-[redBox This box will be red ]
+[!redBox This box will be red ]
 
 This is some text [ This is in a box ] and [ Some more ]
 
