@@ -48,18 +48,29 @@ Styles must be declared at the top of the document. Otherwise they will be parse
 Document Example:
 
 
-{ !redBox = 
-  colorFg: red +
-  colorBorder: red +
-  pad: 3
+```flexml
+{ redBox = 
+    colorText: red
+    pad: 2
 }
 
+{ header = bold + sizeText: 2  }
 
-[!redBox This box will be red ]
+[redBox This box will be red with some padding ]
 
 This is some text [ This is in a box ] and [ Some more ]
 
-This is some text <aTag> and some more text and some |= Raw \|= text [this_is_not_a_box it's just text] \=| =|
+[flex
+    [ Some text on the left ] <-> [Some text on the right ]
+]
+
+[table
+    [header [ a column ] [ a column ] ]
+    [ [ a column ] [ a column ] ]
+    [ [ a column ] [ a column ] ]
+]
+
+This is some raw |= text that can have [ literal text in it ] =|
 
 [bold + italic
   A box with text in it
@@ -70,4 +81,5 @@ This is some text <aTag> and some more text and some |= Raw \|= text [this_is_no
  italic
   This is a box with text [ And another ] 
 ]
+```
 
