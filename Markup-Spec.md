@@ -3,7 +3,7 @@ Lexical elements:
 TEXT = Any text separated by newlines
 AN = Alpha numeric
 NAME = alphanumeric characters, "-", "_",
-WS = Any contiguous whitespace
+WS = Any contiguous whitespace or newlines
 PLUS = "+"
 COLON = ":"
 
@@ -16,9 +16,9 @@ CS = "}"
 OT = "<"
 CT = ">"
 
-RAW = "|=" can't be preceeded with a backslash
+RAW = "|=" can't be preceded with a backslash
 
-STYLE = NAME|(COLON|NAME)?
+STYLE = NAME|WS?|COLON|WS?|NAME)?
 STYLE_SEP = WS?|PLUS|WS?
 STYLE_LIST = STYLE+|WS
 
@@ -28,7 +28,7 @@ We will use pipe (|) to separate components. Parenthesis are groups. ? means opt
 TEXT_CONTAINER: Any text, separated by newlines
 
 STYLE_ALIAS:
-Format = OS|WS?|NAME|WS|STYLE_LIST|CS
+Format = OS|WS?|NAME|WS|=|WS?|STYLE_SEP|STYLE_LIST|CS
 Example = "{ !customStyle = bold+italic+fontSize:3}"
 
 RAW_CONTAINER:
@@ -36,7 +36,7 @@ Format = RAW|ANY|RAW
 Example = "|= Anything goes in here and is \|= \=| not parsed. =|"
 
 BOX_CONTAINER:
-Format = OB|STYLE_LIST|WS|(RAW_CONTAINER, BOX_CONTAINER, TAG_CONTAINER, STYLE_CONTAINER, TEXT_CONTAINER)+|WS|CB
+Format = OB|STYLE_LIST|WS|(RAW_CONTAINER, BOX_CONTAINER, TAG_CONTAINER, STYLE_CONTAINER, TEXT_CONTAINER)+|WS?|CB
 Example = "[bold+italic This is some text [ This is a box ] ]"
 
 TAG_CONTAINER:
@@ -50,8 +50,14 @@ Document Example:
 
 ```flexml
 { redBox = 
-    colorText: red
-    pad: 2
+    + colorText: red
+    + pad: 2
+}
+
+{ 
+    anotherRedBox = 
+        + colorText: red
+        + pad: 2
 }
 
 { header = bold + sizeText: 2  }
